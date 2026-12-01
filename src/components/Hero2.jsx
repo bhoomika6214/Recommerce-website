@@ -64,7 +64,7 @@ const Hero2 = () => {
           </span>
         </h1>
 
-        <p className="hero__outline">Pioneering Sustainability for a Thriving Tomorrow</p>
+        <p className="hero__sub">Pioneering Sustainability for a Thriving Tomorrow</p>
 
         <a className="btn-primary hero__cta" href={ENQUIRY_URL} target="_blank" rel="noopener noreferrer">
           ENQUIRE NOW &rarr;
