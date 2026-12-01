@@ -25,7 +25,7 @@
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 1100px;
+  max-width: 1380px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -37,30 +37,47 @@
 .hero__title {
   width: 100%;
   margin: 0;
-  font-size: 1rem; /* the liquid text sizes itself; this just resets the h1 default */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: 'Unbounded', 'Manrope', sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1.22;
+  letter-spacing: 0.005em;
+  /* sized so the longer line spans the width of the content on desktop */
+  font-size: clamp(1.5rem, 3vw, 2.9rem);
   animation: hero-rise 0.9s 0.15s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-/* With no tint over the video, a soft dark halo keeps the white letters readable on bright frames. */
-.hero__liquid {
-  filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 3px rgba(0, 0, 0, 0.5));
+/* blue gradient letters; the soft dark halo keeps them readable on bright video frames */
+.hero__title-line {
+  display: block;
+  text-wrap: balance;
+  background: linear-gradient(90deg, #2da6ff 0%, #2f6fe6 55%, #3547cf 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  filter: drop-shadow(0 3px 14px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 2px rgba(0, 0, 0, 0.45));
 }
 
-.hero__lines {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+/* outlined line: blue outline, dark glassy inside */
+.hero__outline {
+  margin: 0;
+  font-family: 'Unbounded', 'Manrope', sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  text-wrap: balance;
+  font-size: clamp(0.8rem, 1.4vw, 1.35rem);
+  color: transparent;
+  /* clear inside, with just enough dark fill to stay legible over a busy picture */
+  -webkit-text-fill-color: rgba(3, 10, 35, 0.45);
+  -webkit-text-stroke: 1.7px #2aa4ff;
+  filter: drop-shadow(0 0 10px rgba(0, 120, 255, 0.35)) drop-shadow(0 3px 10px rgba(0, 0, 0, 0.5));
   animation: hero-rise 0.9s 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.hero__line {
-  font-family: 'Manrope', 'Inter', sans-serif;
-  font-weight: 700;
-  font-size: clamp(1rem, 1.9vw, 1.55rem);
-  line-height: 1.35;
-  letter-spacing: 0.01em;
-  color: #fff;
-  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.8), 0 0 4px rgba(0, 0, 0, 0.55);
 }
 
 .hero__cta {
@@ -87,21 +104,32 @@
   }
 }
 
+@media (max-width: 900px) {
+  .hero__title {
+    font-size: clamp(1.25rem, 3.7vw, 1.95rem);
+  }
+  .hero__outline {
+    font-size: clamp(0.72rem, 1.9vw, 1rem);
+  }
+}
+
 @media (max-width: 560px) {
   .hero__content {
-    gap: 14px;
+    gap: 18px;
     padding-left: 16px;
     padding-right: 16px;
   }
-  /* the two headline lines sit close together */
   .hero__title {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
+    font-size: clamp(1.25rem, 6.4vw, 1.7rem);
+    line-height: 1.25;
   }
-  .hero__line {
-    font-size: 1.3rem;
-    line-height: 1.35;
+  /* a little air between the two headline lines once they wrap */
+  .hero__title-line + .hero__title-line {
+    margin-top: 0.35em;
+  }
+  .hero__outline {
+    font-size: clamp(0.66rem, 3vw, 0.82rem);
+    -webkit-text-stroke-width: 1.1px;
   }
   .hero__cta {
     margin-top: 12px;
@@ -112,7 +140,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .hero__title,
-  .hero__lines,
+  .hero__outline,
   .hero__cta {
     animation: none;
   }
